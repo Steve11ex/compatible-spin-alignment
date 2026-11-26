@@ -1,0 +1,8 @@
+import ThreeQubitMajorization.PaperStatements
+import ThreeQubitMajorization.Multipartite
+import ThreeQubitMajorization.WeightReduction
+import ThreeQubitMajorization.FourQubitPairs
+import ThreeQubitMajorization.Manuscript
+import ThreeQubitMajorization.SpectralCertificate
+import ThreeQubitMajorization.ThreeCoordinates
+import ThreeQubitMajorization.Appendices

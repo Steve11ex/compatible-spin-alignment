@@ -1,0 +1,55 @@
+Lean 4.37.0-rc1
+mathlib 348837d3aa976624060d7c35c183fff587c5a24a
+lake build: exit 0 (6967 jobs)
+lake env lean Verify.lean: exit 0
+The manuscript master statements below have type Prop. The audit covers the 33 named theorem declarations.
+
+def ThreeQubitMajorization.Manuscript.AllThree : Prop :=
+∀ (w : Fin 8 → ℝ),
+  (∀ (i : Fin 8), 0 ≤ w i) →
+    ∀ (Q P : Manuscript.M1),
+      IsDensityMatrix Q →
+        IsDominantQubitProjector Q P →
+          ∀ (ρ : Matrix Q3 Q3 ℂ),
+            IsDensityMatrix ρ → SpectrumMajorized (Manuscript.output3 w Q ρ) (Manuscript.output3 w Q (kron3 P P P))
+def ThreeQubitMajorization.Manuscript.UniformFour : Prop :=
+∀ (Q P : Manuscript.M1),
+  IsDensityMatrix Q →
+    IsDominantQubitProjector Q P →
+      ∀ (ρ : Manuscript.M4),
+        IsDensityMatrix ρ →
+          SpectrumMajorized ((1 / 6) • Manuscript.pairSum Q ρ)
+            ((1 / 6) • Manuscript.pairSum Q (Manuscript.tensor4 P P P P))
+Verified ThreeQubitMajorization.spectrumMajorized_iff. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.paper_symmetric. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.paper_two_body. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.paper_replacement. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.allThree_bySize. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.allThree_pairLayer. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.output3_aligned_diagonal. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.four_downsets. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.fourth_advantage_split. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.WeightReduction.match_weights. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.WeightReduction.matched_order. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.WeightReduction.single_excess_unique. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.WeightReduction.fourth_prefix_split. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.FourQubitPairs.four_bias_tail. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.FourQubitPairs.four_bias_tail_sharp. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.spin_four_identity. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.tripleSum_sub_input_psd. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.pairSum_lower. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.pairSum_aligned_diagonal. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.pairLevel_multiplicities. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.flat_prefix_certificate. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Manuscript.matching_positive_tail. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.simplex_key_lemma. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.det_M_even. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.M_even_posSemidef. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.witnessZ_dominates_B1_rot. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Appendices.cross_bound. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.lin_audenaert_multipartite. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.ref_assisted_qubit_op_ineq. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.ref_assisted_three_qubit_top_kink. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Appendices.overlapping_marginals. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Appendices.rankOne_basis. Axioms: [propext, Classical.choice, Quot.sound]
+Verified ThreeQubitMajorization.Appendices.reference_two. Axioms: [propext, Classical.choice, Quot.sound]

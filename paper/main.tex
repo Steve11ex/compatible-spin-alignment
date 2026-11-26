@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{|#1\rangle}
+\title{Compatible-marginal spin alignment on three qubits\\ and the uniform pair layer on four qubits}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the compatible-marginal spin-alignment conjecture of Song and Chen for all subset distributions on three qubits and every single-qubit reference state. The proof decomposes the weights separately at each Ky Fan prefix and identifies the only change of the maximizing four-dimensional coordinate subspace. For four qubits we prove the conjecture for the uniform distribution on the six pairs, again for every reference state. A spin-flip identity bounds the lower spectral tail by eight clipped signed sums of the one-qubit marginal biases. The optimal constant follows from three linear estimates. For general permutation-invariant subset distributions on four qubits, we reduce the remaining assertion to one positive-part trace inequality for the three-body marginals.
+\end{abstract}
+
+\section{Introduction}
+Let $[n]=\{1,\ldots,n\}$, let $Q$ be a density matrix on $\C^d$, and choose a rank-one projection $P$ onto a maximal eigenvector of $Q$. For a density matrix $\rho$ on $(\C^d)^{\otimes n}$ and $S\subseteq[n]$, write $\rho_S=\tr_{S^c}\rho$. Tensor factors in the following expressions occupy their original sites. With $\rho_\varnothing=1$, put
+\[
+ H_\mu(\rho)=\sum_{S\subseteq[n]}\mu_S\,\rho_S\otimes Q^{\otimes S^c},
+ \qquad T_\mu=H_\mu(P^{\otimes n}).
+\]
+For Hermitian matrices write $A\prec B$ if $K_k(A)\le K_k(B)$ for every $k$, with equality at the full dimension. Here $K_k$ is the sum of the $k$ largest eigenvalues, and $K_0=0$. We allow nonnegative, unnormalized weights by homogeneity.
+
+Alhejji and Knill studied spin alignment with independently chosen subsystem states \cite{AK}. Song and Chen gave a three-qubit counterexample to the strong majorization statement in that setting. Their Conjecture~2 imposes the common-marginal condition above and asks whether $H_\mu(\rho)\prec T_\mu$ for all $n,d,Q,\mu$ \cite{SC}. They proved the three-qubit case for $Q=\id/2$ and weights supported on pairs. We use that result and Alhejji's two-summand tensor-product majorization theorem \cite{A} as published inputs.
+
+\begin{theorem}[All three-qubit subset distributions]\label{thm:three}
+For $n=3,d=2$, every density matrix $\rho$, every $Q$, every choice of $P$, and every nonnegative subset weight vector $\mu$, one has $H_\mu(\rho)\prec T_\mu$.
+\end{theorem}
+\begin{theorem}[The four-qubit pair layer]\label{thm:four}
+For $n=4,d=2$, set $\mu_S=1/6$ when $|S|=2$ and zero otherwise. Then $H_\mu(\rho)\prec T_\mu$ for every $\rho,Q,P$. If $a\ge b$ are the eigenvalues of $Q$, the decreasing spectrum of $T_\mu$ is
+\[
+ a^2,\qquad (ab/2)^{[4]},\qquad (b^2/6)^{[6]},\qquad 0^{[5]},
+\]
+where square brackets denote multiplicity.
+\end{theorem}
+Zhang's public note \cite{Z} discusses uniform weights on four qubits at $Q=\id/2$ and uses complementary signs and clipping to control a spectral tail. The note does not explicitly specify the support of its uniform measure. For the six-pair distribution we derive the spectral reduction from the marginal operator, give an analytic clipping estimate, and extend the result to arbitrary $Q$.
+
+\section{Spectral ingredients}
+Ky Fan's variational principle gives convexity, positive homogeneity and subadditivity of each $K_k$. If the diagonal targets of several summands attain their $K_k$ on the same set of $k$ coordinates, the corresponding inequalities can be added with the exact target on the right. The set of coordinates and the decomposition into summands may both depend on $k$. For a vector we use the same notation $K_k$ for the sum of its largest entries.
+
+Choose an eigenbasis $Q=\diag(a,b)$ with $P=\ket0\langle0|$, $a\ge b$. We use the following form of \cite[Theorem 1.3]{A}. For positive semidefinite $B_1,B_2,C_1,C_2$,
+\[
+ B_1\otimes C_1+B_2\otimes C_2
+ \prec B_1^\downarrow\otimes C_1^\downarrow+B_2^\downarrow\otimes C_2^\downarrow ,
+\]
+where each factor on the right is diagonal in the specified local basis with its eigenvalues decreasing.
+
+\begin{lemma}[Three weighted singletons]\label{lem:one}
+For arbitrary one-qubit states $\sigma_i$ and $w_i\ge0$, the sum of $w_i\sigma_i\otimes Q^{\otimes\{i\}^c}$ on three sites is majorized by its value at $\sigma_i=P$.
+\end{lemma}
+\begin{proof}
+Convexity reduces the assertion to pure $\sigma_i$. Set $B=w_2\sigma_2\otimes Q+w_3Q\otimes\sigma_3$. By the two-summand theorem its decreasing spectrum $y$ satisfies
+\[
+ y\prec y_*=(a(w_2+w_3),\,b\max(w_2,w_3),\,b\min(w_2,w_3),\,0).
+\]
+Apply the same theorem across $1\mid23$ to $w_1\sigma_1\otimes(Q\otimes Q)+Q\otimes B$. The diagonal bound has two decreasing rows $w_1z+ay$ and $by$, where $z=(a^2,ab,ab,b^2)$. Its $k$th prefix equals
+\[
+ \max_{\substack{\ell+m=k\\0\le\ell,m\le4}}
+       \{w_1K_\ell(z)+aK_\ell(y)+bK_m(y)\}.
+\]
+It can only increase upon replacing $y$ by $y_*$. The middle entries of $z$ coincide, so the ordering of $01,10$ that realizes $y_*$ also realizes $z$. The resulting diagonal bound is the aligned target.
+\end{proof}
+
+\begin{lemma}[Three compatible weighted pairs]\label{lem:pairs}
+On three qubits the sum of $w_i\rho_{[3]\setminus\{i\}}\otimes Q_i$, with $Q_i$ a copy of the common state $Q$ at position $i$, is majorized by its aligned value for all $w_i\ge0$.
+\end{lemma}
+\begin{proof}
+Write $Q=2b(\id/2)+(a-b)P$. The first part is covered by \cite[Proposition 3]{SC}. The second part has a positive semidefinite output and an aligned target of the same trace supported at $000$. The first aligned target attains its maximum there, so every prefix inequality can be added.
+\end{proof}
+
+\begin{lemma}[Two complementary blocks]\label{lem:blocks}
+Let $Q_A,Q_B$ be density matrices on two finite-dimensional spaces with maximal rank-one eigenprojections $P_A,P_B$ (rank one within a possibly degenerate top eigenspace). For $\alpha,\beta,\gamma\ge0$, the matrix
+\[
+ (\alpha Q_A+\beta\sigma_A)\otimes Q_B+\gamma Q_A\otimes\tau_B
+\]
+is majorized by its value at $(\sigma_A,\tau_B)=(P_A,P_B)$.
+\end{lemma}
+\begin{proof}
+By convexity take $\tau_B$ pure. Write $q,z$ for the decreasing spectra of $Q_A,Q_B$, and $p=(1,0,\ldots,0)$ on $B$. Ky Fan subadditivity bounds the spectrum $x$ of $\alpha Q_A+\beta\sigma_A$ by $x_*=\lambda^\downarrow(\alpha Q_A+\beta P_A)$ in majorization. Alhejji's theorem gives a diagonal upper bound whose $j$th column is $z_jx+\gamma p_j q$. Its first $h$ entries sum to $z_jK_h(x)+\gamma p_jK_h(q)$. Replacing $x$ by $x_*$ increases every such sum and preserves its column total. The largest $k$ entries of the whole array are obtained by maximizing over the numbers selected from the individual columns. After replacement the array gives exactly the aligned target.
+\end{proof}
+
+\section{Eight independent weights on three qubits}
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+The full-set target is supported at $000$, a common maximum of the other aligned terms. Thus we can remove the full-set term and restore it at every prefix. If $b=0$ the aligned target has rank at most one. Otherwise let $t=b/a$ and introduce the rescaled weights
+\[
+ c=a^3\mu_\varnothing,\quad u_i=a^2\mu_{\{i\}},\quad
+ v_i=a\mu_{[3]\setminus\{i\}},\quad U=\sum_i u_i,\quad V=\sum_i v_i .
+\]
+A bit string is indexed by its set $D$ of excited sites. The diagonal coordinate at $D$ of a term with retained set $S$ is $\mu_S a^{3-|S|}t^{|D|}\mathbf1_{S\cap D=\varnothing}$. Consequently the eight coordinates are
+\begin{align*}
+ T(\varnothing)&=c+U+V, &E_i=T(\{i\})&=t(c+U-u_i+v_i),\\
+ T([3])&=t^3c, &F_i=T([3]\setminus\{i\})&=t^2(c+u_i).
+\end{align*}
+Coordinates decrease weakly along inclusion. Breaking ties in favor of subsets, one may choose a maximizing $k$-set that is closed under taking subsets. The case $k=1$ follows from the common maximum of the individual targets, and $k=8$ from the trace.
+
+\smallskip\noindent\emph{Prefixes two and three.}
+A set closed under subsets that contains a double excitation has size at least four. Select the root and the $k-1$ single excitations with largest $d_i=v_i-u_i$. At each site remove a block with $u_i=v_i=\min(u_i,v_i)$ and all other coefficients zero. Lemma~\ref{lem:blocks} applies and all three $E_j$ coincide in each removed block. Split the remainder into its empty, singleton and pair layers. The residual singleton weights $(-d_i)_+$ decrease with $d_i$, and the residual pair weights $(d_i)_+$ increase with it. Thus the chosen single excitations maximize the prefix in all three layers. Apply Lemmas~\ref{lem:one} and \ref{lem:pairs} and add the bounds.
+
+\smallskip\noindent\emph{Prefixes five through seven.}
+Omitting any single excitation leaves at most four possible coordinates in a downwards closed set. Select the root, all three single excitations and the $k-4$ largest $F_i$. Their order is the order of the $u_i$. This works separately for the empty, singleton and pair layers since the $F_i$ in the first and third layers are tied.
+
+\smallskip\noindent\emph{The fourth prefix.}
+The four possibilities are the root with all single excitations (call this set $A$), or $B_i$ obtained from $A$ by replacing $E_i$ with $F_i$. The score of $A$ minus that of $B_i$ is $tL_i$, where
+\[
+ L_i=(1-t)c+\sum_{j\ne i}u_j+v_i-tu_i .
+\]
+If $tu_i\le\sum_{j\ne i}u_j$ for every $i$, $A$ maximizes in each of the three layers. Otherwise there is a unique index of strict excess, since $t\le1$ and two such indices would each exceed the other. Fix that $i$, let $m=(\sum_{j\ne i}u_j)/t$ and put $s=u_i-m>0$. Split the weights as follows.
+\begin{enumerate}
+\item Take the singleton layer with $u_i$ reduced to $m$. It has $L_i=0$ and $L_j\ge0$ for $j\ne i$ since $m\ge u_j\ge tu_j$.
+\item Take the pairs $v_j$ with $j\ne i$. Again $L_i=0$ and the other differences are nonnegative.
+\item The remaining coefficients are $c,u_i=s,v_i$. This is Lemma~\ref{lem:blocks} on the cut $i\mid [3]\setminus\{i\}$. For $j\ne i$ the differences are $(1-t)c+s\ge0$. At $i$ the difference agrees with the original $L_i$ because $tm=\sum_{j\ne i}u_j$.
+\end{enumerate}
+Choose the better of $A,B_i$ in the last block. Both choices maximize in the first two blocks, completing the prefix inequality. All decompositions allow zero weights and ties.
+\end{proof}
+
+\begin{corollary}
+Let $\mathcal R_{q,Q}(X)=qX+(1-q)\tr(X)Q$. For $q_1,q_2,q_3\in[0,1]$, the product input $P^{\otimes3}$ majorizes every output in the sense that its output spectrum majorizes that for any input to $\bigotimes_{i=1}^3\mathcal R_{q_i,Q}$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:three} with $\mu_S=\prod_{i\in S}q_i\prod_{i\notin S}(1-q_i)$, the coefficients of the tensor-channel expansion.
+\end{proof}
+
+\section{A sharp lower-tail estimate on four qubits}
+Set $R_S=\rho_S\otimes\id_{S^c}$ and let $Y,X,W$ be the sums of the $R_S$ over $|S|=1,2,3$, respectively. Write $X_*$ for $X$ on the aligned input. Its eigenvalues are $6,3^{[4]},1^{[6]},0^{[5]}$, since the value at excitation number $h$ is $\binom{4-h}{2}$. For $1\le k\le16$ its prefixes are $\min(3k+3,k+13,24)$.
+
+\begin{lemma}\label{lem:flat}
+One has $X\prec X_*$ for all four-qubit inputs.
+\end{lemma}
+\begin{proof}
+Across each of the three complementary pairings $A|B$, the sum $\rho_A\otimes\id_B+\id_A\otimes\rho_B$ is a convex combination of analogous pure-state expressions. For a pure pair the two rank-four projections commute and intersect in dimension one. Their sum has spectrum $2,1^{[6]},0^{[9]}$. Adding gives $K_k(X)\le3k+3$ for $k\ge1$.
+
+On one qubit the reduction map $B\mapsto(\tr B)\id-B$ is $B\mapsto\sigma_y B^{\mathsf T}\sigma_y$. Its fourfold tensor power thus yields
+\[
+ 0\le \widetilde\rho=\sigma_y^{\otimes4}\rho^{\mathsf T}\sigma_y^{\otimes4}
+     =\id-Y+X-W+\rho .
+\]
+The Pauli average on site $i$ gives $2R_{[4]\setminus\{i\}}=\sum_{V\in\{\id,\sigma_x,\sigma_y,\sigma_z\}}V_i\rho V_i^\dagger\ge\rho$. Thus $W\ge2\rho$, so $X\ge Y-\id$. Since $X\ge0$, the ordered eigenvalues of $\id-X$ are bounded individually by both $1$ and the corresponding ordered eigenvalues of $2\id-Y$. Hence
+\[
+ \tr(\id-X)_+\le\sum_{j=1}^{16}\min\{1,(\lambda_j^\downarrow(2\id-Y))_+\}.
+\]
+The single-site terms in $Y$ commute. Write their marginal eigenvalues as $1/2\pm u_i$ with $0\le u_i\le1/2$. The spectrum of $2\id-Y$ consists of the sixteen signed sums of the $u_i$. Pair opposite signs; each pair contributes $\min(1,|s|)$ for one representative $s$.
+
+Order the four biases as $A\ge B\ge C\ge D$. Select the eight representatives with coefficient $+1$ on $A$. They sum to $8A$. Only $s=A-B-C+D$ and $r=A-B-C-D$ can be negative. If $r\ge0$, the clipped sum is at most $8A\le4$. If $r\le0\le s$, the absolute values sum to $6A+2B+2C+2D$. Bound the clipped first term $A+B+C+D$ by $1$ and all other terms by their absolute values to obtain $1+5A+B+C+D\le5$. If $s\le0$, the absolute values sum to $4(A+B+C)$. Bound both terms $A+B+C\pm D$ by $1$ to obtain $2+2(A+B+C)\le5$. Equality holds when all biases equal $1/2$.
+
+It follows that $\tr(\id-X)_+\le5$. Since $\tr X=24$, we have $\tr(X-\id)_+\le13$, hence $K_k(X)\le k+13$. Together with the trace and the first prefix bound this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Write $Q=b\id+rP$, $r=a-b$, and put $Z=P\otimes\id+\id\otimes P$. Then
+\[
+ 6H_\mu(\rho)=b^2X+brM+r^2N,\quad
+ M=\sum_{|S|=2}\rho_S\otimes Z_{S^c},\quad
+ N=\sum_{|S|=2}\rho_S\otimes P^{\otimes S^c}.
+\]
+In each complementary pairing $A|B$, the two terms of $M$ are $\rho_A\otimes Z_B+Z_A\otimes\rho_B$. Lemma~\ref{lem:blocks} applies with background states $Z_A/4,Z_B/4$ and weights $4,4$ on the two blocks. Their maximal eigenvector is $00$. For all three pairings the aligned sum is the same diagonal matrix, with value $4$ at $0000$, value $1$ at each single excitation and zero elsewhere. Thus $M\prec M_*$. Also $N_*=6P^{\otimes4}$ majorizes $N$. By Lemma~\ref{lem:flat} we have $X\prec X_*$. All three targets decrease with excitation number, so we may add their prefix inequalities. Computing the target at excitation numbers $0,1,2,3,4$ gives the displayed spectrum.
+\end{proof}
+
+\section{The remaining symmetric four-qubit problem}
+\begin{proposition}
+For four qubits, compatible alignment for every common $Q$ and every subset measure invariant under permutations is equivalent to the inequality
+\[
+                 \tr(W-\id)_+\le3
+\]
+for every four-qubit state.
+\end{proposition}
+\begin{proof}
+Every aligned layer of fixed subset size decreases with excitation number. The empty and full layers follow immediately; Theorem~\ref{thm:four} covers pairs. For the equally weighted singleton layer on any number $m$ of qubits, use induction from $m=1$. Splitting off one site gives $\sigma_1\otimes Q^{\otimes(m-1)}+Q\otimes B_{m-1}$, where $B_{m-1}$ is the remaining singleton sum. Convexity permits pure singleton states. The two-row argument of Lemma~\ref{lem:one} applies with $z=\lambda^\downarrow(Q^{\otimes(m-1)})$ and $y=\lambda^\downarrow(B_{m-1})$. Both aligned spectra decrease with excitation number, so the inductive bound gives the actual aligned target.
+
+For triples with identity background, $W_*$ has spectrum $4,1^{[4]},0^{[11]}$. Its positive prefixes are $\min(k+3,8)$. Since $\tr W=8$, the asserted positive-part bound is equivalent to $W\prec W_*$ by $\tr(W-\id)_+=\max_k(K_k(W)-k)$. For arbitrary $Q=b\id+rP$, the remaining $P$ contribution has a rank-one aligned target at the common maximum. Finally, taking only triples and $Q=\id/2$ gives the reverse implication.
+\end{proof}
+The proposition isolates a necessary and sufficient condition for the permutation-invariant four-qubit case. The general compatible-marginal conjecture also permits unequal weights within each layer, arbitrary numbers of sites and higher local dimensions.
+
+\begin{proposition}[Restrictions on a possible three-body violation]
+The bound $\tr(W-\id)_+\le3$ holds for all biseparable states. For a pure input it also holds whenever $\sum_i\|\boldsymbol r_i\|^2\le4/5$, where $\boldsymbol r_i$ is the Bloch vector of $\rho_i$.
+\end{proposition}
+\begin{proof}
+By convexity the first claim reduces to a pure state $P'_A\otimes P'_B$ on a bipartition. Let $W_m$ denote the sum of the $m$ terms that discard exactly one of $m$ sites and insert an identity. The operator on this input is
+\[
+ W_{|A|}(P'_A)\otimes P'_B+P'_A\otimes W_{|B|}(P'_B).
+\]
+For $m=1,2,3$, the aligned spectrum $(m,1^{[m]},0,\ldots)$ majorizes the spectrum of $W_m$. For $m=1$ this follows from $W_1=\id$; for $m=2$ it follows by diagonalizing the two individual marginals and applying convexity. The $m=3$ result is \cite[Proposition 3]{SC}. Apply the two-summand theorem across $A|B$. The resulting array is supported on the first row and first column. Replacing the spectrum of the first block by its aligned bound increases each prefix of the first column without changing its total. Do the same in the first row for the other block. Maximizing over the numbers selected per column, then per row, gives the asserted four-qubit bound.
+
+For the second claim put $A_1=\sum_i\|\boldsymbol r_i\|^2$ and let $A_2$ be the sum of squares of all two-body Pauli correlations over unordered pairs. On three pure qubits the corresponding $A_2$ is $3$, by summing the equalities of the purities of a pair and its complementary qubit in the Pauli basis. Convexity gives a bound of $3$ on each mixed triple. Summing over the four triples gives $A_2\le6$. For a pure four-qubit state the diagonal terms of $\tr W^2$ contribute $2\sum_i\tr\rho_i^2$ by complementary purity. Tracing out the two nonshared sites gives $\tr(R_{\bar i}R_{\bar j})=\tr\rho_{\overline{ij}}^2$ for $i\ne j$, where the bar denotes complement. Expanding the one- and two-body purities therefore gives
+\[
+ \tr W^2=2\sum_i\tr\rho_i^2+2\sum_{i<j}\tr\rho_{ij}^2
+        =7+\tfrac52 A_1+\tfrac12 A_2.
+\]
+Under the stated hypothesis this is at most $12$, so $(x-1)_+\le x^2/4$ yields the result.
+\end{proof}
+
+\paragraph{Verification materials.}
+The accompanying Lean source includes the two matrix statements, a proof of the permutation-invariant three-qubit specialization, and the arbitrary-weight aligned target in the computational eigenbasis. For four qubits it verifies the spin-flip identity, the operator lower bound in Lemma~\ref{lem:flat}, the clipped-sign estimate, the complementary-pair threshold bound, and the aligned target entries and multiplicities. The verification guide identifies the remaining steps needed for end-to-end formal proofs of Theorems~\ref{thm:three} and~\ref{thm:four}.
+
+\begin{thebibliography}{9}
+\bibitem{AK} M.~A. Alhejji and E. Knill, Towards a resolution of the spin alignment problem, \emph{Commun. Math. Phys.} \textbf{405} (2024), 119. \href{https://doi.org/10.1007/s00220-024-04980-1}{doi:10.1007/s00220-024-04980-1}.
+\bibitem{SC} Z. Song and L. Chen, A counterexample to the strong spin alignment conjecture, \emph{J. Math. Phys.} \textbf{67} (2026), 112202. \href{https://doi.org/10.1063/5.0347174}{doi:10.1063/5.0347174}.
+\bibitem{A} M.~A. Alhejji, Refining Ky Fan's majorization relation with linear programming, \emph{Ann. Henri Poincar\'e} \textbf{27} (2026), 909--932. \href{https://doi.org/10.1007/s00023-025-01592-w}{doi:10.1007/s00023-025-01592-w}.
+\bibitem{Z} Y. Zhang, Song--Chen Conjecture 2 at $n=4$: a proof for uniform weights, public research note, 20 June 2026. \href{https://yuxuanzhang1995.github.io/assets/pdf/agentic/songchen-n4.pdf}{Author's manuscript}.
+\bibitem{Lin} M. Lin, A determinantal inequality involving partial traces, \emph{Canad. Math. Bull.} \textbf{59} (2016), 585--591. \href{https://doi.org/10.4153/CMB-2016-001-5}{doi:10.4153/CMB-2016-001-5}.
+\bibitem{FH} A. Fujiwara and T. Hashizum\'e, Additivity of the capacity of depolarizing channels, \emph{Phys. Lett. A} \textbf{299} (2002), 469--475. \href{https://doi.org/10.1016/S0375-9601(02)00735-1}{doi:10.1016/S0375-9601(02)00735-1}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\numberwithin{theorem}{section}
+\section{Pair alignment with site-dependent reference states}\label{app:heterogeneous}
+
+\begin{proposition}\label{app:prop-pairs}
+Let $Q_i$ be an arbitrary density matrix on qubit $i$, and let $P_i$ project onto any one of its maximal eigenvectors. Write $\bar i=[3]\setminus\{i\}$ and $P_{\bar i}=\bigotimes_{j\ne i}P_j$. For every three-qubit density matrix $\rho$ and all $w_i\ge0$,
+\[
+ \sum_{i=1}^3 w_i\,\rho_{\bar i}\otimes Q_i
+ \ \prec\ \sum_{i=1}^3 w_i\,P_{\bar i}\otimes Q_i .
+\]
+The tensor factors occupy their indicated sites.
+\end{proposition}
+\begin{proof}
+Let $b_i$ be the smaller eigenvalue of $Q_i$ and write $Q_i=2b_i(\id/2)+(1-2b_i)P_i$. Choose a local eigenbasis at each site with $P_i=\ket0_i\langle0|$. For the first part, Song and Chen's flat-background bound applies with weights $2b_iw_i$ \cite[Proposition 3]{SC}. Its aligned target has a maximal entry at $000$, since each summand does. The remaining part is positive semidefinite of trace $s=\sum_i w_i(1-2b_i)$. Its aligned target is $sP_1\otimes P_2\otimes P_3$. For every $k\ge1$ a maximizing set of $k$ coordinates for the first target can include $000$, so the two target prefixes add exactly.
+\end{proof}
+
+\section{Two algebraic bounds on three sites}\label{app:algebra}
+
+\begin{lemma}[A bound on the three-bit probability simplex]\label{app:simplex}
+Let $p_S$ be the probability that a random subset of $[3]$ equals $S$, and let $q_i=\sum_{S\ni i}p_S$. With the convention $0/0=0$,
+\[
+ \frac{p_\varnothing}{2}
+ +\sum_i\frac{p_{\{i\}}}{1+2q_i}
+ +\sum_{i<j}\frac{p_{\{i,j\}}}{2(q_i+q_j)}
+ \ \le\ \frac78-\frac14\sum_i q_i .
+\]
+\end{lemma}
+\begin{proof}
+Use $\sum_Sp_S=1$ and $\sum_i q_i=\sum_S|S|p_S$. Eliminating $p_\varnothing$ reduces the claim to
+\[
+ \sum_i\left(\frac{1}{1+2q_i}-\frac14\right)p_{\{i\}}
+ +\sum_{i<j}\frac{p_{\{i,j\}}}{2(q_i+q_j)}
+ +\frac14p_{[3]}\ \le\ \frac38.
+\]
+Set $h_i=1/(8q_i)$ for $q_i>0$. For an active singleton the coefficient is at most $h_i$, since the difference is $(1-2q_i)^2/[8q_i(1+2q_i)]$. For a pair of positive probability both marginals are positive, and its coefficient is at most $h_i+h_j$ by $(q_i-q_j)^2\ge0$. If $p_{[3]}>0$, then $\sum_i h_i\ge3/8$ since $q_i\le1$. Thus each nonzero term for $S$ is at most $p_S\sum_{i\in S}h_i$. Their sum is bounded by $\sum_{i:q_i>0}q_i h_i\le3/8$.
+\end{proof}
+
+\begin{lemma}[A parity-block determinant]\label{app:det}
+Let $c_i\in[-1,1]$, $s_i=\sqrt{1-c_i^2}$, $u=s_2s_3$, $v=s_1s_3$, $w=s_1s_2$ and $t=2+c_1c_2c_3$. Set
+\[
+ (d_0,d_1,d_2,d_3)
+ =t(1,1,1,1)+(-c_1-c_2-c_3,-c_1+c_2+c_3,c_1-c_2+c_3,c_1+c_2-c_3).
+\]
+For $p=\sum_i c_i^2$, $q=\sum_{i<j}c_i^2c_j^2$ and $r=c_1^2c_2^2c_3^2$, the matrix
+\[
+ M(c)=\begin{pmatrix}
+ d_0&u&v&w\\ u&d_1&w&v\\ v&w&d_2&u\\ w&v&u&d_3
+ \end{pmatrix}
+ \quad\text{satisfies}\quad
+ \det M(c)=\prod_i(1-c_i^2)(5+3p+q-r).
+\]
+In particular $M(c)$ is positive semidefinite on the closed cube.
+\end{lemma}
+\begin{proof}
+Expansion by permutations gives
+\begin{align*}
+ \det M(c)={}&\prod_i d_i-(d_0d_1+d_2d_3)u^2-(d_0d_2+d_1d_3)v^2
+                    -(d_0d_3+d_1d_2)w^2\\
+ &+2\Big(\sum_i d_i\Big)uvw+(u^2+v^2+w^2)^2-4(u^2v^2+u^2w^2+v^2w^2).
+\end{align*}
+Substitute $u^2=(1-c_2^2)(1-c_3^2)$ and its cyclic permutations, and $uvw=1-p+q-r$. Collecting terms gives $(1-p+q-r)(5+3p+q-r)$, as asserted. Both factors are positive in the open cube. At the origin $M(0)$ is the identity plus the all-ones matrix. Along the line segment from the origin to any point in the open cube, the determinant stays positive, so every eigenvalue stays positive. Continuity gives the boundary assertion.
+\end{proof}
+
+\begin{proposition}[A positive semidefinite upper bound]\label{app:witness}
+Fix a rank-one projection $P$ on a qubit. Write $P_i$ for its copy on site $i$, and let $\sigma_i$ be any states on the three individual sites. With identities on all unlisted sites, put $B=\sum_{i\ne j}\sigma_iP_j$. Then
+\[
+ \tr(B-2\id)_+\le4,\qquad B\prec\diag(6,2,2,2,0,0,0,0).
+\]
+\end{proposition}
+\begin{proof}
+By convexity take $\sigma_i$ pure. In suitable local bases one has
+$\sigma_i=(\id+c_i Z_i+s_i X_i)/2$ and $P_i=(\id+c_i Z_i-s_i X_i)/2$, where $X_i,Z_i$ are Pauli matrices, $c_i=\sqrt{\tr(\sigma_i P_i)}$ and $s_i=\sqrt{1-c_i^2}$. These coordinates follow by taking the sum and difference of the two Bloch vectors as orthogonal axes, with any perpendicular axis when one vector sum or difference vanishes. The diagonal operator $D=\frac12\prod_i(\id+c_iZ_i)$ is positive semidefinite and has trace $4$. Expanding the two orders of each pair gives
+\[
+ 2(D-B+2\id)=2\id-\sum_i c_iZ_i+c_1c_2c_3Z_1Z_2Z_3
+                         +\sum_{i<j}s_i s_j X_iX_j .
+\]
+In the even basis $(000,011,101,110)$ and the bitwise-complementary odd basis, the two blocks are $M(c)$ and $M(-c)$ of Lemma~\ref{app:det}. Thus $B-2\id\le D$ and $\tr(B-2\id)_+\le\tr D$. Finally $B\ge0$ and $\tr B=12$, so $K_k(B)\le\min(2k+4,12)$ for $k\ge1$. These are the prefixes of the stated target, attained at $\sigma_i=P_i$.
+\end{proof}
+
+\section{Partial traces and two depolarizing channels with a reference}\label{app:reference}
+
+\begin{proposition}[Partial-trace operator inequalities]\label{app:op}
+For a state $\rho$ on $n\ge2$ finite-dimensional systems,
+\[
+ \sum_{i=1}^n \rho_i\otimes\id_{\bar i}\ \le\ (n-1)\id+\rho .
+\]
+If sites $1,2$ are qubits and $R$ is any finite-dimensional reference, one also has
+\[
+ \rho_{R1}\otimes\id_2+\rho_{R2}\otimes\id_1\ \le\ \id_{R12}+\rho_{R12}.
+\]
+\end{proposition}
+\begin{proof}
+The bipartite inequality is Ando's operator inequality \cite[Proposition 2.2]{Lin}. Apply it across $[n-1]\mid\{n\}$ and then apply the induction hypothesis to $\rho_{[n-1]}$ tensored with $\id_n$. This proves the first assertion.
+
+For the second, convexity permits a pure state $\rho=\ket\psi\langle\psi|$. The qubit reduction map $L(B)=(\tr B)\id-B=YB^{\mathsf T}Y$, with $Y$ the Pauli matrix, gives
+\[
+ (\operatorname{id}_R\otimes L\otimes L)(\rho)
+  =\rho_R\otimes\id_{12}-\rho_{R1}\otimes\id_2-\rho_{R2}\otimes\id_1+\rho .
+\]
+Conjugation by $\id_R\otimes Y\otimes Y$ therefore reduces the desired positivity to that of $(\id_R-\rho_R)\otimes\id_{12}+\rho^{\mathsf T_{12}}$. Write $\ket\psi=\sum_a\sqrt{\lambda_a}\ket a\ket{\phi_a}$ in Schmidt form across $R\mid12$. On $\ket a\ket{\overline{\phi_a}}$ this operator equals the identity. Each pair $a<b$ gives a block on $\ket a\ket{\overline{\phi_b}},\ket b\ket{\overline{\phi_a}}$ with diagonal $1-\lambda_a,1-\lambda_b$ and off-diagonal $\sqrt{\lambda_a\lambda_b}$. Its determinant $1-\lambda_a-\lambda_b$ is nonnegative. On the remaining orthogonal complement the partial transpose vanishes and $\id_R-\rho_R\ge0$.
+\end{proof}
+
+For example, for three qubits and a reference put $G=\sum_{i=1}^3\rho_{R\bar i}\otimes\id_i$. Apply the second inequality with $R3$ as reference and use $\rho_{R12}\otimes\id_3\le\id$. Then $G\le2\id+\rho_{R123}$ and $\tr(G-2\id)_+\le1$. A pure product input attains equality.
+
+\begin{lemma}[Two overlapping marginals]\label{app:overlap}
+On arbitrary finite-dimensional $R,1,2$, let $\sigma_{R2}$ and $\tau_{R1}$ be any two states. For $H=\sigma_{R2}\otimes\id_1+\tau_{R1}\otimes\id_2$, one has $\tr(H-\id)_+\le1$.
+\end{lemma}
+\begin{proof}
+By convexity take the two states pure, with coefficient matrices $U_{rj}$ and $V_{ri}$ in product bases. The summands are projections $E,F$. In the principal-angle decomposition of two projections a nontrivial angle with cosine $s$ contributes $1+s,1-s$ to $E+F$ and one singular value $s$ to $EF$. A common direction contributes $2$ to $E+F$ and $1$ to $EF$. Thus $\tr(E+F-\id)_+=\|EF\|_1$. The overlap matrix between the natural bases of their ranges has entries $\sum_r\overline{U_{rj}}V_{ri}$, so its singular values are those of $U^\dagger V$, up to zeros. Schatten H\"older gives $\|EF\|_1\le\|U\|_2\|V\|_2=1$. See also the two-projection approach to alignment in~\cite{AK,SC}.
+\end{proof}
+
+\begin{theorem}[Two depolarizing channels with a noiseless reference]\label{app:two}
+Let $\mathcal D_i(B)=q_i B+(1-q_i)(\tr B)\id_i/d_i$ on a site of dimension $d_i\ge1$, with $0\le q_i\le1$. For any finite-dimensional reference $R$, fix arbitrary rank-one projections $P_R,P_1,P_2$. Every input $\rho_{R12}$ satisfies
+\[
+ (\operatorname{id}_R\otimes\mathcal D_1\otimes\mathcal D_2)(\rho_{R12})
+ \ \prec\ P_R\otimes\mathcal D_1(P_1)\otimes\mathcal D_2(P_2).
+\]
+\end{theorem}
+\begin{proof}
+Output spectral majorization for two depolarizing channels was studied by Fujiwara and Hashizum\'e~\cite{FH}. For the reference-assisted statement, put $e_i=(1-q_i)/d_i$, $c_1=q_1e_2$, $c_2=e_1q_2$, and interchange sites if necessary so that $c_1\ge c_2$. Set $A=\rho_{R1}\otimes\id_2$ and $B=\rho_{R2}\otimes\id_1$. The output is
+\[
+ e_1e_2(\rho_R\otimes\id_{12})+(c_1-c_2)A+c_2(A+B)+q_1q_2\rho_{R12}.
+\]
+Evaluate each summand on $P_R\otimes P_1\otimes P_2$ to obtain its target. A rank-one projection majorizes every state, also after tensoring both sides with an identity. This bounds the first, second and last terms. By Lemma~\ref{app:overlap}, positivity and the trace,
+$K_k(A+B)\le\min(k+1,d_1+d_2)$ for $k\ge1$. The product-input target attains these prefixes since its two projections intersect in one dimension.
+
+Choose eigenbases with the three selected vectors labeled $0$. In the $R=0$ slice, order the two site indices as $(0,0)$, then $(0,j)$ with $j\ne0$, then $(i,0)$ with $i\ne0$, then the remaining indices. Place the $R\ne0$ slices last. All four targets are decreasing in this same order, so their Ky Fan bounds sum to the target in the theorem.
+\end{proof}
+\end{document}
